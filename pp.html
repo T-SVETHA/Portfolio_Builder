@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" />
+  <link rel="manifest" href="manifest.js" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="pp.css">
+</head>
+<body class="dark-theme">
+
+  <header class="top-bar">
+    <div class="logo">🌌</div>
+    <nav class="menu">
+      <a href="#">Home</a>
+      <a href="#about-section">About</a>
+      <a href="#contact-section">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <canvas id="starCanvas"></canvas>
+    <div class="hero-text">
+      <h1 id="intro">Hi, I'm <span id="nameDisplay"></span></h1>
+      <h2 id="titleDisplay"></h2>
+      <p class="hero-cta">Welcome to my portfolio!</p>
+    </div>
+    <div class="hero-avatar">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" alt="avatar" />
+    </div>
+  </section>
+
+
+  <section class="about-section" id="about-section">
+    <div class="card">
+      <h2>About Me</h2>
+      <p id="userAbout"></p>
+    </div>
+  </section>
+
+
+  <section class="contact-section" id="contact-section">
+    <div class="card">
+      <h2>Contact</h2>
+      <p><strong>Email:</strong> <span id="userEmail"></span></p>
+      <p><strong>Phone:</strong> <span id="userPhone"></span></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Personal Portfolio by Svetha</p>
+  </footer>
+
+  <script>
+   
+  document.getElementById("nameDisplay").textContent = localStorage.getItem("name") || "Your Name";
+  document.getElementById("titleDisplay").textContent = localStorage.getItem("title") || "Your Title";
+  document.getElementById("userAbout").textContent = localStorage.getItem("about") || "About info...";
+  document.getElementById("userEmail").textContent = localStorage.getItem("email") || "email@example.com";
+  document.getElementById("userPhone").textContent = localStorage.getItem("phone") || "123-456-7890";
+  const title = document.getElementById("titleDisplay");
+  let i = 0, txt = title.textContent;
+  title.textContent = '';
+  function typeWriter() {
+    if (i < txt.length) {
+      title.textContent += txt.charAt(i);
+      i++;
+      setTimeout(typeWriter, 100);
+    }
+  }
+  typeWriter();
+  
+const canvas = document.getElementById("starCanvas");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+const starCount = 100;
+
+// Resize canvas
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// Star class
+class Star {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.speed = Math.random() * 0.5 + 0.2;
+  }
+  update() {
+    this.y -= this.speed;
+    if (this.y < 0) this.reset();
+  }
+  draw() {
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// Initialize stars
+for (let i = 0; i < starCount; i++) stars.push(new Star());
+
+// Animation loop
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(star => {
+    star.update();
+    star.draw();
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+
+
+
+  </script>
+</body>
+</html>

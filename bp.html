@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" />
+  <title>My Portfolio</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #000000;
+      color: #fff;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1c1c1c;
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 24px;
+    }
+    .menu a {
+      margin-left: 25px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+    .menu a:hover {
+      color: #8f84ff;
+    }
+
+    /* Hero Section */
+    .hero-section{
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      overflow: hidden;
+    }
+    #starCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0; /* behind content */
+    }
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 500px;
+    }
+    .hero-text h1 {
+      font-size: 48px;
+      color: #a792ff;
+      margin-bottom: 10px;
+    }
+    .hero-text h2 {
+      font-size: 28px;
+      color: #81ecec;
+      margin-bottom: 15px;
+    }
+    .hero-cta {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+    .hero-avatar {
+      position: relative;
+      z-index: 1;
+      max-width: 150px;
+      margin-left: 30px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-avatar img {
+      width: 100%;
+      border-radius: 50%;
+      border: 3px solid #8f84ff;
+      box-shadow: 0 10px 20px rgba(143, 132, 255, 0.5);
+    }
+
+    /* Sections */
+    .about-section, .company-section, .experience-section, .contact-section {
+      padding: 60px 40px;
+      margin: 40px 20px;
+      background: #1e1e1e;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .about-section { animation-delay: 0.4s; }
+    .company-section { animation-delay: 0.6s; }
+    .experience-section { animation-delay: 0.8s; }
+    .contact-section { animation-delay: 1s; }
+    .section-title {
+      color: #a792ff;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      margin-top: 60px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="logo">🌌 Svetha</div>
+    <nav class="menu">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero-section">
+    <canvas id="starCanvas"></canvas>
+    <div class="hero-text">
+      <h1 id="intro">Hi, I'm <span id="nameDisplay"></span></h1>
+      <h2 id="titleDisplay"></h2>
+      <p class="hero-cta">Welcome to my portfolio!</p>
+    </div>
+    <div class="hero-avatar">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" alt="avatar" />
+    </div>
+  </section>
+
+  <section id="about" class="about-section">
+    <h2 class="section-title">About Me</h2>
+    <p id="userAbout"></p>
+  </section>
+
+  <section class="company-section">
+    <h2 class="section-title">Company Name</h2>
+    <p id="userCompany"></p>
+  </section>
+
+  <section class="experience-section">
+    <h2 class="section-title">Experience</h2>
+    <p id="userExperience"></p>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Contact</h2>
+    <p><strong>Email:</strong> <span id="userEmail"></span></p>
+    <p><strong>Phone:</strong> <span id="userPhone"></span></p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Business Portfolio by Svetha</p>
+  </footer>
+
+  <script>
+    // Load data from localStorage
+    document.getElementById("nameDisplay").textContent = localStorage.getItem("name") || "Your Name";
+    document.getElementById("titleDisplay").textContent = localStorage.getItem("title") || "Your Title";
+    document.getElementById("userAbout").textContent = localStorage.getItem("about") || "I am a passionate IT student exploring web development and new technologies.";
+    document.getElementById("userCompany").textContent = localStorage.getItem("companyName") || "Freelance / College Project";
+    document.getElementById("userExperience").textContent = localStorage.getItem("experience") || "Worked on multiple web development and design projects.";
+    document.getElementById("userEmail").textContent = localStorage.getItem("email") || "email@example.com";
+    document.getElementById("userPhone").textContent = localStorage.getItem("phone") || "+91 00000 00000";
+
+    // Typing effect
+    const title = document.getElementById("titleDisplay");
+    let i = 0, txt = title.textContent;
+    title.textContent = '';
+    function typeWriter() {
+      if (i < txt.length) {
+        title.textContent += txt.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+    typeWriter();
+
+    // Star Canvas
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let stars = [];
+    const starCount = 100;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Star {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1;
+        this.speed = Math.random() * 0.5 + 0.2;
+        this.alpha = Math.random(); // twinkle effect
+      }
+      update() {
+        this.y -= this.speed;
+        if (this.y < 0) this.reset();
+        this.alpha = 0.5 + 0.5 * Math.sin(Date.now() / 500); // twinkle
+      }
+      draw() {
+        ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    for (let i=0; i<starCount; i++) stars.push(new Star());
+
+    function animateStars() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      stars.forEach(star => { star.update(); star.draw(); });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+  </script>
+
+</body>
+</html>

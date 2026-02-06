@@ -1,0 +1,95 @@
+body {
+ margin: 0;
+  font-family: "cursive";
+  color: #000;
+  background: url('https://static.vecteezy.com/system/resources/previews/011/426/071/non_2x/aesthetic-white-and-green-background-with-space-for-text-modern-background-design-with-liquid-shape-white-background-with-green-liquid-shapes-free-vector.jpg');
+  background-size: cover;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  margin-left: 400px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left {
+  max-width: 600px;
+  margin-right: 35px;
+}
+
+.hero-left h1 {
+  font-style: italic;
+  font-family: cursive;
+  font-size: 56px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-left p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.black-btn, .border-btn {
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.black-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+}
+.black-btn:hover {
+  background-color: #333;
+}
+
+.border-btn {
+  background-color: transparent;
+  border: 2px solid #000;
+  color: #000;
+}
+.border-btn:hover {
+  background-color: #676767;
+  color: white;
+}
+
+.preview-bar {
+  width: 100%;
+  background-color: #b5b7b3;
+  margin-top: 45px;
+  text-align: center;
+  padding: 6px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-right {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+  }
+}

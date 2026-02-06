@@ -1,0 +1,33 @@
+<!-- declaration -->
+<!DOCTYPE html>
+<!-- root element -->
+<html>
+    <!-- head -->
+    <head>
+        <title>T Nanditha</title>
+    </head>
+    <!-- main container -->
+    <body>
+        <!-- container1 div -->
+        <div>
+            Hiii!!!
+        </div>
+        <!-- container2 main -->
+        <main>
+            <!-- child element -->
+            <h1>h1</h1>
+            <h2>h2</h2>
+            <h3>h3</h3>
+            <h4>h4</h4>
+            <h5>h5</h5>
+            <h6>h6</h6>
+            <p>HTML is the standard markup language for web pages.With HTML you can create your own website.Html is easy to learn-You will enjoy it.</p>
+        </main>
+        <!-- container3 main -->
+        <section>Language</section>
+        <section>About</section>
+        <nav></nav>
+        <!-- container4 main -->
+        <footer>@copyright2026</footer>
+    </body>
+</html>
